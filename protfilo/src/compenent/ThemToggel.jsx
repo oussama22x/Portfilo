@@ -2,7 +2,7 @@ import { Moon, Sun } from "lucide-react";
 import { useEffect, useState } from "react"
 import {cn} from '@/lib/utils';
 export const ThemToggle = () =>{
-    const [isDarkMode, setisDarkMOde] = useState(false);
+    const [isDarkMode, setisDarkMOde] = useState(true);
 
     useEffect(() => {
         const storedThem = localStorage.getItem("them");
