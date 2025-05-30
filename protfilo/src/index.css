@@ -162,3 +162,18 @@
   text-align: center;
 }
 
+/* Disable ALL animations on mobile - Nuclear option */
+@media (max-width: 768px) {
+  * {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
+    transition-duration: 0s !important;
+    transition-delay: 0s !important;
+    transform: none !important;
+  }
+  
+  *:hover {
+    transform: none !important;
+    transition: none !important;
+  }
+}
