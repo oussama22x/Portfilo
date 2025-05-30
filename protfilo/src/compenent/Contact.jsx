@@ -1,5 +1,5 @@
 import {
-  Mail, Phone, MapPin, Linkedin, Instagram, Twitter, Facebook, Send,
+  Mail, MessageCircle,Phone, MapPin, Linkedin, Instagram, Twitter, Facebook, Send,
 } from "lucide-react";
 import { useState } from "react";
 
@@ -132,21 +132,13 @@ export const ContactSection = () => {
                     <Linkedin className="h-5 w-5" />
                   </a>
                   <a 
-                    href="https://x.com/oussamaelboukh6" 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="p-3 rounded-full bg-slate-700/50 hover:bg-gradient-to-r hover:from-sky-500 hover:to-sky-600 text-slate-300 hover:text-white transform hover:scale-110 transition-all duration-300 shadow-lg hover:shadow-sky-500/25"
-                  >
-                    <Twitter className="h-5 w-5" />
-                  </a>
-                  <a 
-                    href="https://www.facebook.com/profle.php?id=100016745770265" 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="p-3 rounded-full bg-slate-700/50 hover:bg-gradient-to-r hover:from-blue-600 hover:to-blue-700 text-slate-300 hover:text-white transform hover:scale-110 transition-all duration-300 shadow-lg hover:shadow-blue-600/25"
-                  >
-                    <Facebook className="h-5 w-5" />
-                  </a>
+        href="https://wa.me/+212618933638" 
+  target="_blank" 
+  rel="noopener noreferrer"
+  className="p-3 rounded-full bg-slate-700/50 hover:bg-gradient-to-r hover:from-green-500 hover:to-green-600 text-slate-300 hover:text-white transform hover:scale-110 transition-all duration-300 shadow-lg hover:shadow-green-500/25"
+>
+  <MessageCircle className="h-5 w-5" />
+</a>
                   <a 
                     href="https://www.instagram.com/boukh_oussa/" 
                     target="_blank" 
