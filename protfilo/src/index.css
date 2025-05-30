@@ -161,3 +161,11 @@
   padding: 0;
   text-align: center;
 }
+
+/* Disable animations on mobile */
+@media (max-width: 768px) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
