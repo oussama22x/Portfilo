@@ -8,12 +8,11 @@ import {
   Linkedin,
   Mail,
   MapPin,
-  ShieldCheck,
 } from "lucide-react";
 import { DATA } from "@/data/resume";
 import { BlurFade } from "@/components/magicui/blur-fade";
 import { HeroBackground } from "@/components/hero-background";
-import { ProjectCard } from "@/components/project-card";
+import { ProjectsSection } from "@/components/projects-section";
 import { ResumeCard } from "@/components/resume-card";
 import { ContactSection } from "@/components/contact-section";
 import { Badge } from "@/components/ui/badge";
@@ -23,29 +22,12 @@ import { cn } from "@/lib/utils";
 
 const BLUR_FADE_DELAY = 0.05;
 
-function getBentoSpanClass(index: number): string {
-  // Asymmetric bento layout across md (2-col) and lg (6-col) with zero orphan gaps
-  switch (index) {
-    case 0:
-      return "md:col-span-2 lg:col-span-4";
-    case 1:
-      return "md:col-span-1 lg:col-span-2";
-    case 2:
-      return "md:col-span-1 lg:col-span-3";
-    case 3:
-      return "md:col-span-1 lg:col-span-3";
-    case 4:
-      return "md:col-span-1 lg:col-span-3";
-    case 5:
-      return "md:col-span-2 lg:col-span-3";
-    default:
-      return "md:col-span-1 lg:col-span-3";
-  }
-}
-
 export default function HomePage() {
   return (
-    <main id="main-content" className="relative mx-auto max-w-5xl px-4 pb-28 sm:px-6">
+    <main
+      id="main-content"
+      className="relative mx-auto max-w-5xl px-4 pb-28 sm:px-6"
+    >
       {/* 1. HERO */}
       <section
         id="hero"
@@ -56,8 +38,11 @@ export default function HomePage() {
         <div className="flex flex-col-reverse items-start justify-between gap-8 sm:flex-row sm:items-center">
           <div className="max-w-2xl space-y-5">
             <BlurFade delay={BLUR_FADE_DELAY}>
-              <div className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-primary/10 px-3 py-1 text-xs font-medium text-emerald-700 dark:text-emerald-400">
-                <ShieldCheck className="size-3.5" aria-hidden="true" />
+              <div className="inline-flex items-center gap-2.5 rounded-full border border-primary/25 bg-primary/10 px-3.5 py-1.5 text-xs font-medium text-emerald-700 dark:text-emerald-400">
+                <span className="relative flex size-2" aria-hidden="true">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                  <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
+                </span>
                 <span>1337 School (42 Network / UM6P) · {DATA.location}</span>
               </div>
             </BlurFade>
@@ -81,7 +66,7 @@ export default function HomePage() {
             </BlurFade>
 
             <BlurFade delay={BLUR_FADE_DELAY * 5}>
-              <div className="flex flex-wrap items-center gap-3 pt-1">
+              <div className="flex flex-wrap items-center gap-3 pt-2">
                 <a
                   href={DATA.contact.social.GitHub.url}
                   target="_blank"
@@ -124,7 +109,7 @@ export default function HomePage() {
           </div>
 
           <BlurFade delay={BLUR_FADE_DELAY * 2} className="shrink-0">
-            <div className="relative size-24 overflow-hidden rounded-2xl border border-border bg-card shadow-sm sm:size-32">
+            <div className="relative size-24 overflow-hidden rounded-2xl border border-border bg-card shadow-sm transition-transform duration-300 hover:scale-[1.03] sm:size-32">
               <Image
                 src={DATA.avatarUrl}
                 alt={DATA.name}
@@ -139,14 +124,17 @@ export default function HomePage() {
       </section>
 
       {/* 2. ABOUT */}
-      <section id="about" className="scroll-mt-20 border-t border-border/60 py-14 sm:py-16">
+      <section
+        id="about"
+        className="scroll-mt-20 border-t border-border/60 py-16 sm:py-20"
+      >
         <BlurFade delay={BLUR_FADE_DELAY}>
-          <div className="grid gap-6 md:grid-cols-3">
+          <div className="grid gap-6 md:grid-cols-3 md:gap-8">
             <div>
-              <h2 className="text-sm font-mono uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+              <h2 className="font-mono text-sm uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
                 About
               </h2>
-              <p className="mt-2 flex items-center gap-1.5 text-sm text-muted-foreground">
+              <p className="mt-2.5 flex items-center gap-1.5 text-sm text-muted-foreground">
                 <MapPin className="size-3.5 shrink-0" aria-hidden="true" />
                 <span>{DATA.location}</span>
               </p>
@@ -162,11 +150,14 @@ export default function HomePage() {
       </section>
 
       {/* 3. PROJECTS */}
-      <section id="projects" className="scroll-mt-20 border-t border-border/60 py-14 sm:py-16">
+      <section
+        id="projects"
+        className="scroll-mt-20 border-t border-border/60 py-16 sm:py-20"
+      >
         <BlurFade delay={BLUR_FADE_DELAY}>
           <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <h2 className="text-sm font-mono uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+              <h2 className="font-mono text-sm uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
                 Projects
               </h2>
               <p className="mt-2 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
@@ -185,24 +176,17 @@ export default function HomePage() {
           </div>
         </BlurFade>
 
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-6">
-          {DATA.projects.map((project, index) => (
-            <BlurFade
-              key={project.id}
-              delay={BLUR_FADE_DELAY * (index + 1)}
-              className={getBentoSpanClass(index)}
-            >
-              <ProjectCard project={project} />
-            </BlurFade>
-          ))}
-        </div>
+        <ProjectsSection />
       </section>
 
       {/* 4. SKILLS */}
-      <section id="skills" className="scroll-mt-20 border-t border-border/60 py-14 sm:py-16">
+      <section
+        id="skills"
+        className="scroll-mt-20 border-t border-border/60 py-16 sm:py-20"
+      >
         <BlurFade delay={BLUR_FADE_DELAY}>
           <div className="mb-8">
-            <h2 className="text-sm font-mono uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+            <h2 className="font-mono text-sm uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
               Skills
             </h2>
             <p className="mt-2 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
@@ -211,18 +195,24 @@ export default function HomePage() {
           </div>
         </BlurFade>
 
-        <div className="grid gap-5 sm:grid-cols-2">
+        <div className="grid gap-6 sm:grid-cols-2">
           {DATA.skills.map((group, index) => (
             <BlurFade key={group.name} delay={BLUR_FADE_DELAY * (index + 1)}>
-              <Card className="h-full border-border/80 bg-card/60">
-                <CardHeader className="pb-3">
+              <Card className="h-full border-border/80 bg-card/60 transition-colors hover:border-primary/35">
+                <CardHeader className="space-y-1.5 pb-4">
                   <CardTitle className="text-base">{group.name}</CardTitle>
-                  <p className="text-xs text-muted-foreground">{group.summary}</p>
+                  <p className="text-sm leading-relaxed text-muted-foreground">
+                    {group.summary}
+                  </p>
                 </CardHeader>
                 <CardContent>
                   <div className="flex flex-wrap gap-2">
                     {group.items.map((skill) => (
-                      <Badge key={skill} variant="secondary">
+                      <Badge
+                        key={skill}
+                        variant="secondary"
+                        className="px-2.5 py-1 transition-colors hover:border-primary/40 hover:text-foreground"
+                      >
                         {skill}
                       </Badge>
                     ))}
@@ -235,10 +225,13 @@ export default function HomePage() {
       </section>
 
       {/* 5. EXPERIENCE & EDUCATION */}
-      <section id="experience" className="scroll-mt-20 border-t border-border/60 py-14 sm:py-16">
+      <section
+        id="experience"
+        className="scroll-mt-20 border-t border-border/60 py-16 sm:py-20"
+      >
         <BlurFade delay={BLUR_FADE_DELAY}>
-          <div className="mb-8">
-            <h2 className="text-sm font-mono uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+          <div className="mb-10">
+            <h2 className="font-mono text-sm uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
               Experience &amp; Education
             </h2>
             <p className="mt-2 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
@@ -247,20 +240,22 @@ export default function HomePage() {
           </div>
         </BlurFade>
 
-        <div className="grid gap-8 md:grid-cols-2">
+        <div className="space-y-10">
           <div className="space-y-4">
             <h3 className="flex items-center gap-2 text-sm font-semibold text-foreground">
               <Briefcase className="size-4 text-primary" aria-hidden="true" />
               <span>Experience</span>
             </h3>
-            {DATA.experience.map((item, index) => (
-              <BlurFade
-                key={item.organization}
-                delay={BLUR_FADE_DELAY * (index + 1)}
-              >
-                <ResumeCard item={item} />
-              </BlurFade>
-            ))}
+            <div className="space-y-4">
+              {DATA.experience.map((item, index) => (
+                <BlurFade
+                  key={item.organization}
+                  delay={BLUR_FADE_DELAY * (index + 1)}
+                >
+                  <ResumeCard item={item} />
+                </BlurFade>
+              ))}
+            </div>
           </div>
 
           <div className="space-y-4">
@@ -268,23 +263,28 @@ export default function HomePage() {
               <GraduationCap className="size-4 text-primary" aria-hidden="true" />
               <span>Education</span>
             </h3>
-            {DATA.education.map((item, index) => (
-              <BlurFade
-                key={item.organization}
-                delay={BLUR_FADE_DELAY * (index + 1)}
-              >
-                <ResumeCard item={item} />
-              </BlurFade>
-            ))}
+            <div className="space-y-4">
+              {DATA.education.map((item, index) => (
+                <BlurFade
+                  key={item.organization}
+                  delay={BLUR_FADE_DELAY * (index + 1)}
+                >
+                  <ResumeCard item={item} />
+                </BlurFade>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
       {/* 6. CONTACT */}
-      <section id="contact" className="scroll-mt-20 border-t border-border/60 py-14 sm:py-16">
+      <section
+        id="contact"
+        className="scroll-mt-20 border-t border-border/60 py-16 sm:py-20"
+      >
         <BlurFade delay={BLUR_FADE_DELAY}>
           <div className="mb-8">
-            <h2 className="text-sm font-mono uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+            <h2 className="font-mono text-sm uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
               Contact
             </h2>
             <p className="mt-2 text-2xl font-bold tracking-tight text-foreground sm:text-3xl">

@@ -98,9 +98,9 @@ export function ContactSection() {
   }
 
   return (
-    <div className="grid gap-6 md:grid-cols-5">
+    <div className="grid gap-6 lg:grid-cols-5">
       {/* Direct channels */}
-      <Card className="flex flex-col justify-between p-6 md:col-span-2">
+      <Card className="flex flex-col justify-between p-6 lg:col-span-2">
         <div className="space-y-5">
           <div>
             <h3 className="text-base font-semibold text-foreground">
@@ -172,7 +172,7 @@ export function ContactSection() {
       </Card>
 
       {/* Contact form */}
-      <Card className="p-6 md:col-span-3">
+      <Card className="p-6 lg:col-span-3">
         <form onSubmit={handleSubmit} className="space-y-4">
           {/* Honeypot field */}
           <div className="hidden" aria-hidden="true">

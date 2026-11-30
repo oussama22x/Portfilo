@@ -6,13 +6,13 @@ export interface ProjectItem {
   description: string;
   image?: string;
   imageAlt?: string;
+  previewType?: "security-audit" | "vettedai";
   tags: readonly string[];
   liveUrl?: string;
   liveLabel?: string;
   githubUrl?: string;
   featured: boolean;
   status: "Live" | "Completed" | "Ongoing";
-  span?: "wide" | "normal";
 }
 
 export interface SkillGroup {
@@ -41,15 +41,14 @@ export const DATA = {
   avatarUrl: "/oelboukh.jpeg",
   cvUrl: "/Projects/CV.pdf",
   tagline:
-    "1337 School (42 Network / UM6P) graduate building full-stack Next.js & Supabase applications and auditing web systems for security vulnerabilities.",
+    "1337 School (42 Network / UM6P) software engineer building production Next.js & Supabase platforms and auditing authentication, Edge Functions, and OAuth 2.1 systems.",
   about: [
-    "I'm a full-stack developer and security engineer based in Benguerir, Morocco, and a graduate of 1337 School (42 Network / UM6P).",
-    "I build production web applications with Next.js, TypeScript, Node.js, and Supabase/PostgreSQL—including serverless Edge Functions—grounded in low-level systems experience in C, C++, Unix networking, and Docker.",
-    "Alongside shipping product code, I run application security audits focused on authentication flows, PostgreSQL Row-Level Security (RLS), API boundaries, and deployment hardening.",
+    "I'm a full-stack developer and security engineer based in Benguerir, Morocco, studying Computer Science at 1337 Coding School (42 Network / UM6P) since 2022.",
+    "During my internship at UM6P and ongoing work at VettedAI, I built talent.vettedai.app from scratch using Next.js, TypeScript, Supabase, PostgreSQL, and Edge Functions—while shipping and maintaining both talent.vettedai.app and vettedai.app.",
+    "Alongside product engineering, I lead application security audits across production backends—covering 165+ Supabase Edge Functions, database migrations, Row-Level Security (RLS), MCP OAuth 2.1 integrations, webhook verification, and platform-wide CSP hardening.",
   ],
   contact: {
     email: "oussamaelboukhari11@gmail.com",
-    // TODO: Confirm which phone number you want displayed publicly (+212647189080 vs WhatsApp +212618933638).
     phone: "+212647189080",
     social: {
       GitHub: {
@@ -58,7 +57,6 @@ export const DATA = {
       },
       LinkedIn: {
         name: "LinkedIn",
-        // TODO: Verify whether your active LinkedIn slug is oussama-el-boukhari-1a031a364 or oussama-elboukhari-1a031a364.
         url: "https://www.linkedin.com/in/oussama-el-boukhari-1a031a364",
       },
       Email: {
@@ -70,77 +68,116 @@ export const DATA = {
   skills: [
     {
       name: "Frontend",
-      summary: "Accessible, server-rendered interfaces with clean motion and strict types.",
+      summary: "Production interfaces with strict TypeScript, server rendering, and accessible UI.",
       items: [
-        "Next.js (App Router)",
-        "React",
+        "Next.js",
+        "React.js",
         "TypeScript",
+        "JavaScript (ES6+)",
         "Tailwind CSS",
         "shadcn/ui",
         "Framer Motion",
-        "HTML & CSS",
+        "HTML5 & CSS3",
       ],
     },
     {
       name: "Backend",
-      summary: "Type-safe APIs, real-time sockets, relational data modeling, and edge compute.",
+      summary: "Full-stack platforms, relational modeling, serverless edge compute, and systems code.",
       items: [
         "Node.js",
         "Supabase",
         "PostgreSQL",
         "Edge Functions",
-        "Django REST API",
+        "Django",
+        "REST APIs",
+        "Python",
         "WebSockets",
-        "C / C++",
+        "C & C++",
+        "SQL",
       ],
     },
     {
       name: "Security",
-      summary: "Practical offensive review and defensive hardening across the web stack.",
+      summary: "Production vulnerability auditing, auth/authz hardening, and defense-in-depth.",
       items: [
         "Application Security Auditing",
-        "Supabase RLS Policy Review",
-        "Auth & Session Hardening",
-        "OWASP Top 10 Testing",
-        "API & Edge Boundary Validation",
+        "Row-Level Security (RLS)",
+        "OAuth 2.1 (MCP)",
+        "Auth & AuthZ Review",
+        "Webhook Security",
+        "Content Security Policy (CSP)",
+        "IDOR & OWASP Top 10",
       ],
     },
     {
       name: "Tools",
-      summary: "Reproducible containers, reverse proxies, and Unix/Linux workflows.",
-      items: ["Docker", "Nginx", "Git & GitHub", "Linux / Unix", "Vercel"],
+      summary: "Containerization, Unix/Linux infrastructure, deployment, and AI-assisted workflows.",
+      items: [
+        "Docker",
+        "Docker Compose",
+        "Nginx",
+        "Linux / Unix",
+        "Bash",
+        "CI/CD",
+        "Git & GitHub",
+        "Vercel",
+        "Cursor",
+        "Claude Code",
+      ],
     },
   ] satisfies readonly SkillGroup[],
   projects: [
     {
       id: "security-audits",
-      title: "Application Security Audits & RLS Hardening",
+      title: "Production Security Audits — VettedAI & Supabase Edge",
       category: "Security",
       impact:
-        "Uncovered and remediated broken access control, leaky Edge Functions, and misconfigured Supabase RLS policies before production release.",
+        "Audited 165+ Supabase Edge Functions, hundreds of DB migrations, and a 14-tool MCP OAuth 2.1 server—eliminating a P0 unauthenticated IDOR and fail-open auth guards.",
       description:
-        "Hands-on security auditing engagements for full-stack Next.js and Supabase applications—evaluating JWT lifecycle, tenant isolation, PostgreSQL Row-Level Security, server-side input validation, and OWASP Top 10 exposure.",
-      // TODO: Add a sanitized audit report preview image under public/Projects/ and set `image` + `githubUrl` / `liveUrl` if you publish a case study.
+        "End-to-end production security engineering across web, API, and AI integrations: resolved open-redirect, consent-screen spoofing, and prompt-injection risks in MCP OAuth 2.1; fixed fail-open webhook authentication and service-role key rotation auth bypasses; enforced RLS and platform-wide CSP.",
+      previewType: "security-audit",
       tags: [
-        "Security Auditing",
+        "OAuth 2.1 (MCP)",
         "Supabase RLS",
-        "PostgreSQL",
         "Edge Functions",
-        "Next.js",
-        "OWASP",
+        "IDOR Remediation",
+        "Webhook Security",
+        "CSP",
       ],
       featured: true,
       status: "Ongoing",
-      span: "wide",
+    },
+    {
+      id: "vettedai",
+      title: "VettedAI — Talent Audition Marketplace",
+      category: "Full-Stack",
+      impact:
+        "Built talent.vettedai.app from scratch and retained post-internship to scale and secure VettedAI's two-sided recruiter & candidate marketplace.",
+      description:
+        "Full-stack hiring platform that evaluates candidates through role-specific work-sample auditions and ranks them for employer shortlists. Engineered with Next.js, TypeScript, Supabase/PostgreSQL, Edge Functions, Row-Level Security, and deployed on Vercel.",
+      previewType: "vettedai",
+      // TODO: Add a screenshot under public/Projects/vettedai.png and set `image: "/Projects/vettedai.png"` if desired.
+      tags: [
+        "Next.js",
+        "TypeScript",
+        "Supabase",
+        "PostgreSQL",
+        "Edge Functions",
+        "Vercel",
+      ],
+      liveUrl: "https://talent.vettedai.app",
+      liveLabel: "talent.vettedai.app",
+      featured: true,
+      status: "Live",
     },
     {
       id: "ft-transcendence",
       title: "Ft_Transcendence",
       category: "Full-Stack",
       impact:
-        "Engineered a real-time multiplayer Pong platform with matchmaking, WebSocket game state sync, and persistent match history.",
+        "Engineered a full-stack multiplayer Pong platform with authentication, matchmaking, WebSocket gameplay, and match history.",
       description:
-        "Full-stack web application built at 1337 featuring user authentication, live matchmaking, WebSocket-driven multiplayer gameplay, and PostgreSQL persistence orchestrated in Docker.",
+        "Real-time multiplayer web application built at 1337 with user accounts, live matchmaking, WebSocket game state sync, and PostgreSQL persistence orchestrated in Docker.",
       image: "/Projects/okaay.jpg",
       imageAlt: "Ft_Transcendence multiplayer web application preview",
       tags: ["Django REST API", "JavaScript", "WebSockets", "PostgreSQL", "Docker"],
@@ -149,7 +186,6 @@ export const DATA = {
       githubUrl: "https://github.com/oussama22x/ft_transcendence",
       featured: true,
       status: "Live",
-      span: "normal",
     },
     {
       id: "ft-irc",
@@ -167,7 +203,6 @@ export const DATA = {
       githubUrl: "https://github.com/oussama22x/IRC-",
       featured: true,
       status: "Completed",
-      span: "normal",
     },
     {
       id: "inception",
@@ -176,16 +211,15 @@ export const DATA = {
       impact:
         "Provisioned an isolated multi-container stack with TLS-terminated Nginx reverse proxy, WordPress, and MariaDB.",
       description:
-        "System administration and containerization project assembling custom Dockerfiles for Nginx, WordPress, and MariaDB connected over a private Docker network with strict TLS and volume isolation.",
+        "Containerized WordPress infrastructure assembling custom Dockerfiles for Nginx, WordPress, and MariaDB connected over a private Docker network with strict TLS and volume isolation.",
       image: "/Projects/DOCKER.png",
       imageAlt: "Inception Docker multi-container architecture diagram",
       tags: ["Docker", "Nginx", "WordPress", "MariaDB", "Security"],
       liveUrl: "/Projects/inception.pdf",
       liveLabel: "Spec PDF",
       githubUrl: "https://github.com/oussama22x/inception",
-      featured: true,
+      featured: false,
       status: "Completed",
-      span: "wide",
     },
     {
       id: "minishell",
@@ -194,7 +228,7 @@ export const DATA = {
       impact:
         "Implemented a POSIX-style Unix shell in C with pipelines, I/O redirections, environment expansion, and signal handling.",
       description:
-        "Simplified Unix shell built in C covering tokenization, AST/command execution, heredocs, pipes, built-in commands, and clean file-descriptor and process lifecycle management.",
+        "Custom Unix command interpreter written in C covering tokenization, execution pipelines, heredocs, built-in commands, and clean process and file-descriptor lifecycle management.",
       image: "/Projects/nice.png",
       imageAlt: "Minishell C Unix shell terminal preview",
       tags: ["C", "Unix", "Shell", "Signals", "Processes"],
@@ -203,7 +237,6 @@ export const DATA = {
       githubUrl: "https://github.com/oussama22x/minishell",
       featured: false,
       status: "Completed",
-      span: "normal",
     },
     {
       id: "movie-app",
@@ -221,39 +254,51 @@ export const DATA = {
       githubUrl: "https://github.com/oussama22x/movie-app",
       featured: false,
       status: "Live",
-      span: "normal",
     },
-    // TODO: Add your recent Next.js / TypeScript / Supabase / Edge Functions projects here with screenshots, GitHub links, and live URLs.
   ] satisfies readonly ProjectItem[],
   experience: [
     {
-      organization: "Freelance — Full-Stack & Security",
-      role: "Full-Stack Developer & Application Security Engineer",
-      location: "Benguerir, Morocco (Remote)",
-      // TODO: Replace with your exact freelance start month/year.
-      period: "2024 – Present",
+      organization: "VettedAI",
+      role: "Software Developer · Freelancer",
+      location: "Remote",
+      period: "2026 – Present",
+      href: "https://vettedai.app",
       summary:
-        "Architecting Next.js and Supabase/PostgreSQL applications and conducting application security audits for web products.",
+        "Retained after internship to continue developing, maintaining, and securing talent.vettedai.app and vettedai.app—VettedAI's two-sided marketplace connecting recruiters and candidates.",
       highlights: [
-        "Build end-to-end TypeScript applications with Next.js App Router, Node.js, PostgreSQL, and Supabase Edge Functions.",
-        "Audit authentication, role-based access control, API endpoints, and Supabase RLS policies to eliminate privilege-escalation paths.",
-        // TODO: Add 1–2 concrete client outcomes or metrics (e.g., latency reduction, vulnerabilities patched, or shipped products).
+        "Led a security audit of a production MCP OAuth 2.1 integration exposing 14 tools to AI clients, identifying and fixing open-redirect, consent-screen spoofing, and prompt-injection risks.",
+        "Identified and resolved a critical P0 unauthenticated IDOR vulnerability that enabled unauthorized user-profile modifications through an admin-privileged API endpoint.",
+        "Fixed a fail-open webhook authentication vulnerability that allowed unsigned payloads to be processed as trusted.",
+        "Implemented a platform-wide Content Security Policy (CSP) to reduce XSS risks and help prevent token theft.",
+      ],
+    },
+    {
+      organization: "Mohammed VI Polytechnic University (UM6P)",
+      role: "Software Developer Intern · 6 Months",
+      location: "UM6P, Ben Guerir",
+      period: "2025 – 2026",
+      href: "https://talent.vettedai.app",
+      summary:
+        "Built talent.vettedai.app from scratch—a full-stack platform evaluating candidates through role-specific work-sample auditions and ranking them for employer shortlists.",
+      highlights: [
+        "Designed and implemented backend services with Supabase and PostgreSQL (Edge Functions and Row-Level Security), built the Next.js frontend, and deployed on Vercel.",
+        "Audited 165+ Supabase Edge Functions and hundreds of database migrations, remediating authentication bypass patterns, fail-open security guards, and CORS/webhook security gaps.",
+        "Identified a critical authentication bypass in the admin module caused by a service-role key rotation issue and collaborated with the tech lead to ship the fix.",
       ],
     },
   ] satisfies readonly TimelineItem[],
   education: [
     {
-      organization: "1337 School (42 Network / UM6P)",
-      role: "Software Engineering & Systems Architecture",
-      location: "Benguerir, Morocco",
-      // TODO: Replace with your exact 1337 cohort start and graduation years.
-      period: "Graduate",
+      organization: "Mohammed VI Polytechnic University — 1337 Coding School (42 Network)",
+      role: "Computer Science Program",
+      location: "UM6P, Ben Guerir",
+      period: "2022 – Present",
       href: "https://1337.ma",
       summary:
-        "Intensive peer-to-peer engineering program grounded in C/C++, Unix internals, network protocols, containerization, and full-stack development.",
+        "Highly selective peer-to-peer software engineering program and member of the international 42 Network, built around a project-based curriculum.",
       highlights: [
-        "Built low-level systems from scratch without high-level abstractions (Minishell in C, RFC 1459 IRC server in C++).",
-        "Delivered containerized full-stack applications (Ft_Transcendence, Inception) following strict peer code reviews and security checks.",
+        "Intensive hands-on training in C/C++, algorithms, Unix systems programming, network protocols, and containerization.",
+        "Delivered low-level and full-stack systems (Minishell, ft_irc, Inception, ft_transcendence) through strict peer reviews and memory/security testing.",
       ],
     },
   ] satisfies readonly TimelineItem[],
